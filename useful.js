@@ -51,6 +51,8 @@ export function afficher(n, liste_e = ecrans) {
         const l = document.querySelector(`#${n} .messages`);
         l.scrollTop = l.scrollHeight;
     }
+    
+    if ( typeof state.onEntrerConv === "function" ) state.onEntrerConv(n);
 
     const bottomAccueil = document.getElementById("bottomAccueil");
     const pagination = document.getElementById("pagination");
@@ -174,13 +176,20 @@ export function notification( txt, cible ) {
 
     initGesture(notif, (gesture) => {
         if (gesture === 'Tap') {
-            if (cible.startsWith("Conv") && state.lastEcrans.at(-1) !== "messages")state.lastEcrans.push("messages");
-            afficher(cible);
+            if (cible !== state.lastEcrans.at(-1)) {
+                if (cible.startsWith("Conv") && state.lastEcrans.at(-1) !== "messages")state.lastEcrans.push("messages");
+                afficher(cible);
+            }
             notif.remove();
         }
     });
 
     telephone.appendChild(notif);
+
+    if (cible === state.lastEcrans.at(-1)) {
+        notif.classList.add('fermeture');
+        notif.addEventListener('animationend', () => notif.remove());
+    }
 
     setTimeout( () => {
         notif.classList.add('fermeture');

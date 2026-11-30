@@ -118,7 +118,7 @@ Peut-être que vous trouverez ça exaltant.
 Et peut-être même, on peux toujours espérer
 Que dans ces poèmes vous vous retrouverez,
 Et qu'ainsi, comme d'autres, vous partagerez
-Ma vision, mes sentiments, ma réalité.`], 
+Ma vision, mes sentiments, ma réalité.`],  //["titre", `poeme`, 1 si indice]
             ["Solitude", `Sentiment recurrent, sentiment étouffant
 Sentiment de solitude, toujours présent
 Jamais ne me laisse, jamais il ne se lasse
@@ -537,6 +537,7 @@ export const state = {
     lastId: -1,
     lastNoteId: -1,
     swiper: null,
+    onEntrerConv: null,
 };
 
 const options = {
