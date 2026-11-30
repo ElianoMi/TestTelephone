@@ -204,8 +204,6 @@ ul {
     box-sizing: border-box;
     min-height: 0;
 }
-.ecran.ouverture { animation: ouverture 0.2s ease-out; }
-.ecran.fermeture { animation: fermeture 0.1s ease-out; }
 .swiper-slide.ecran {
     flex-grow: 0;
     flex-shrink: 0;
@@ -545,3 +543,5 @@ ul {
     -webkit-user-select: none;
     user-select: none;
 }
+.ecran.ouverture, .notif.ouverture { animation: ouverture 0.2s ease-out; }
+.ecran.fermeture, .notif.fermeture { animation: fermeture 0.1s ease-out; }

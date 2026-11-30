@@ -27,10 +27,7 @@ export function actualiserMessages (ecran){
             creerMessages(c, msg);
         }
         else {
-            const lastMsgPrev = dateFormat.format(state.lastTriMessage.get(c).at(-1).date);
-            if ( lastMsg !== lastMsgPrev ) {
-                creerMessages(c, msg);
-            };
+            if (messages.get(c).length !== state.lastTriMessage.get(c).length) creerMessages(c, msg);
         }
     }
     state.lastTriMessage = messages;

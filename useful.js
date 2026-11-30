@@ -168,13 +168,13 @@ export function notification( txt, cible ) {
     if (notif) notif.remove();
 
     notif = document.createElement("div");
-    notif.className = 'notif noselect';
+    notif.className = 'notif noselect ouverture';
     notif.id = 'notif';
     notif.textContent = txt;
 
     initGesture(notif, (gesture) => {
         if (gesture === 'Tap') {
-            if (cible.startsWith("Conv") && state.lastEcrans.at(-1) !== "messages") afficher("messages");
+            if (cible.startsWith("Conv") && state.lastEcrans.at(-1) !== "messages")state.lastEcrans.push("messages");
             afficher(cible);
             notif.remove();
         }
@@ -182,5 +182,8 @@ export function notification( txt, cible ) {
 
     telephone.appendChild(notif);
 
-    setTimeout( () => notif.remove(), 5000);
+    setTimeout( () => {
+        notif.classList.add('fermeture');
+        notif.addEventListener('animationend', () => notif.remove());
+    }, 5000);
 }
