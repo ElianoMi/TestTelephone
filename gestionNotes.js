@@ -102,3 +102,11 @@ export function addNote (note) {
     
     blocNote.prepend(n);
 }
+
+export function modifierNote(note, poeme, replace = false) {
+    const n = document.getElementById(note);
+    let text = n.querySelector('p');
+
+    if ( replace ) text.textContent = poeme;
+    else text.insertAdjacentText("beforeend", poeme);
+}

@@ -9,9 +9,15 @@ function creerApp(a) {
     const ligneLocale = (ligne === -1) ? 1 : ((ligne - 1) % 6) + 1;
 
     const app = document.createElement("div");
+    app.id = `${a.id}App`;
     app.className = 'app';
     app.style.gridColumn = `${colonne} / span ${largeur}`;
     app.style.gridRow = `${ligneLocale} / span ${hauteur}`;
+
+    
+    const badge = document.createElement("div");
+    badge.className = 'badge cache';
+    app.appendChild(badge);
 
     const logoApp = document.createElement("img");
     logoApp.style.setProperty('--hauteur', hauteur);

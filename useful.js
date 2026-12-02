@@ -174,6 +174,13 @@ export function notification( txt, cible ) {
     notif.id = 'notif';
     notif.textContent = txt;
 
+    let badge = (cible.startsWith("Conv"))
+            ? document.getElementById("messagesApp")?.querySelector('.badge')
+            : (cible.startsWith("Note")) 
+                ? document.getElementById("noteApp")?.querySelector('.badge')
+                : document.getElementById(`${cible}App`)?.querySelector('.badge');
+    badge?.classList.remove('cache');
+
     initGesture(notif, (gesture) => {
         if (gesture === 'Tap') {
             if (cible !== state.lastEcrans.at(-1)) {
